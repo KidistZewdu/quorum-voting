@@ -1,12 +1,16 @@
 # Quorum
 
-Quorum runs private, single-choice polls for teams and clubs. An organizer opens a poll, generates an individual link for each voter, and closes the poll to release aggregate results to invite holders. The organizer can monitor turnout and live counts while voting is open.
+Quorum is a full-stack voting app for teams and clubs. Use it to pick an event date, choose a venue, or decide on a proposal. Organizers create polls and track turnout. Voters use individual links, cast one vote each, and see the aggregate tally after the poll closes.
+
+The distributed stack passed its end-to-end check in GitHub Actions. [View the passing run](https://github.com/KidistZewdu/quorum-voting/actions/runs/48802944851)
 
 ## Run locally
 
-Use a current Node.js 24 LTS release and run these commands from the project directory. The SQLite mode runs with the built-in Node.js modules.
+Use Git and a current Node.js 24 LTS release. The default SQLite mode runs with the built-in Node.js modules.
 
 ```powershell
+git clone https://github.com/KidistZewdu/quorum-voting.git
+cd quorum-voting
 # Run once if .env does not exist. An existing key will be preserved.
 node -e "require('node:fs').writeFileSync('.env', 'ADMIN_KEY=' + require('node:crypto').randomBytes(32).toString('hex') + '\n', { flag: 'wx', mode: 0o600 })"
 npm start
@@ -19,6 +23,13 @@ npm start
 The default server address is `127.0.0.1:3000`. Links generated there work on that machine. Sharing with remote participants requires a deployment on a reachable HTTPS origin. Each link grants access to whoever holds it, so distribute links individually. Quorum uses a shared organizer key for a single organizer workspace and assumes the organizer controls invite distribution.
 
 Use `npm test` to check permissions, concurrency, result visibility, and restart persistence with disposable databases. It also checks cache authorization and outbox acknowledgment and retry behavior.
+
+## Project layout
+
+- [Browser UI](public/) for the organizer workspace and voter ballot.
+- [Node.js backend](src/) for the HTTP API, database stores, Redis cache, and Kafka outbox worker.
+- [Docker configuration](docker/) and the [distributed Compose stack](compose.distributed.yaml).
+- [Automated tests](test/) and the [distributed verification script](scripts/check-distributed.js).
 
 ## Docker with SQLite and NGINX
 
