@@ -1,0 +1,44 @@
+services:
+  app:
+    build: .
+    init: true
+    restart: unless-stopped
+    environment:
+      ADMIN_KEY: "${ADMIN_KEY:?Set ADMIN_KEY in the shell or .env before starting Compose}"
+      HOST: "0.0.0.0"
+      PORT: "3000"
+      DB_PATH: /var/lib/quorum/quorum.sqlite
+    volumes:
+      - quorum-data:/var/lib/quorum
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          fetch('http://127.0.0.1:3000/api/health')
+          .then(response => process.exit(response.ok ? 0 : 1))
+          .catch(() => process.exit(1))
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  nginx:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--noproxy", "*", "http://127.0.0.1:8080/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  quorum-data:

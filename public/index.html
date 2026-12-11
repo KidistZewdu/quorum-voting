@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="Run invitation-only votes for teams, clubs, and communities.">
+    <title>Quorum | Private group voting</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="wordmark" href="/" aria-label="Quorum home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          Quorum
+        </a>
+        <a class="button button-small button-outline" id="workspace-link" href="/?view=admin">Organizer workspace</a>
+      </div>
+    </header>
+    <main id="main" class="site-main" tabindex="-1">
+      <noscript><p class="notice">Turn on JavaScript to open ballots and manage polls.</p></noscript>
+      <div id="app">
+        <section class="home-hero" aria-labelledby="home-title">
+          <div class="hero-copy">
+            <h1 id="home-title">Make the next decision together.</h1>
+            <p>Run private votes for your team, club, or community. Give each voter a single-use link and share the results when voting closes.</p>
+            <a class="button button-accent" href="/?view=admin">Create a poll</a>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="preview-card">
+              <div class="preview-meta"><span class="preview-mark"></span> Ballot preview</div>
+              <div class="preview-question">What should we prioritize?</div>
+              <div class="preview-options">
+                <span>Community event</span>
+                <span class="preview-option-active">Volunteer program</span>
+                <span>Member workshops</span>
+              </div>
+              <span class="preview-submit">Cast vote</span>
+            </div>
+          </div>
+        </section>
+        <section class="entry-card" aria-labelledby="entry-title">
+          <div>
+            <h2 id="entry-title">Have a voting link?</h2>
+            <p>Open the link from your organizer or paste it here.</p>
+          </div>
+          <form id="open-ballot-form" class="entry-form">
+            <label class="visually-hidden" for="ballot-link">Voting link</label>
+            <input id="ballot-link" type="text" inputmode="url" placeholder="Paste your voting link" required autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="link-message">
+            <button class="button button-primary" type="submit">Open ballot</button>
+            <p class="form-message" id="link-message" role="alert" hidden></p>
+          </form>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+**
+!docker/
+!docker/quorum-postgres-init.sh
+!docker/quorum-postgres-replica.sh

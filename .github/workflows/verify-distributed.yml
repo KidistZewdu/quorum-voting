@@ -1,0 +1,56 @@
+name: Verify distributed stack
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      COMPOSE_PROJECT_NAME: quorum-ci-${{ github.run_id }}-${{ github.run_attempt }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Generate disposable credentials
+        shell: bash
+        run: |
+          umask 077
+          for name in ADMIN_KEY QUORUM_DB_PASSWORD QUORUM_DB_ADMIN_PASSWORD QUORUM_REPLICATION_PASSWORD; do
+            value=$(openssl rand -hex 32)
+            printf '::add-mask::%s\n' "$value"
+            printf '%s=%s\n' "$name" "$value" >> "$RUNNER_TEMP/quorum.env"
+          done
+
+      - name: Start the distributed stack
+        run: |
+          docker compose --env-file "$RUNNER_TEMP/quorum.env" -f compose.distributed.yaml \
+            up --build --wait --wait-timeout 240
+
+      - name: Check voting, replication, caching, and Kafka
+        run: |
+          docker compose --env-file "$RUNNER_TEMP/quorum.env" -f compose.distributed.yaml \
+            exec -T app-a node scripts/check-distributed.js
+
+      - name: Collect diagnostics on failure
+        if: failure()
+        run: |
+          if [ -f "$RUNNER_TEMP/quorum.env" ]; then
+            docker compose --env-file "$RUNNER_TEMP/quorum.env" -f compose.distributed.yaml ps --all
+            docker compose --env-file "$RUNNER_TEMP/quorum.env" -f compose.distributed.yaml logs --no-color --tail 60
+          fi
+
+      - name: Remove the test stack
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/quorum.env" ]; then
+            docker compose --env-file "$RUNNER_TEMP/quorum.env" -f compose.distributed.yaml \
+              down --volumes --remove-orphans
+          fi
