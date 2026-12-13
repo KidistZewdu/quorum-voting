@@ -1,12 +1,12 @@
 # Quorum
 
-Quorum is a full-stack voting app for teams and clubs. Use it to pick an event date, choose a venue, or decide on a proposal. Organizers create polls and track turnout. Voters use individual links, cast one vote each, and see the aggregate tally after the poll closes.
+I built Quorum, a full-stack voting app that helps teams and clubs pick an event date, choose a venue, or decide on a proposal. Organizers create polls and track turnout. Voters use individual links, cast one vote each, and see the aggregate tally after the poll closes.
 
 ## Demo
 
 <a href="https://github.com/KidistZewdu/quorum-voting/releases/download/portfolio-demo/Quorum-portfolio-demo.mp4"><img src="docs/quorum-demo.jpg" alt="Quorum demo preview showing poll creation, voting by invitation, and the final tally" width="640"></a>
 
-[Download the 88-second demo (MP4)](https://github.com/KidistZewdu/quorum-voting/releases/download/portfolio-demo/Quorum-portfolio-demo.mp4). Follow a sample poll from setup to its final tally and see how one database transaction records the ballot and marks its invitation as used.
+[Download the 88-second demo (MP4)](https://github.com/KidistZewdu/quorum-voting/releases/download/portfolio-demo/Quorum-portfolio-demo.mp4). I walk through a sample poll from setup to the final tally and show how one database transaction records the ballot and marks its invitation as used.
 
 The distributed stack passed its end-to-end check in GitHub Actions. [View the passing run](https://github.com/KidistZewdu/quorum-voting/actions/runs/48802944851)
 
